@@ -36,11 +36,11 @@ watch(
 <template>
   <header class="site-header" :class="{ 'is-scrolled': scrolled, 'menu-open': open }">
     <div class="container header-inner">
-      <RouterLink to="/" class="brand" aria-label="方寸食光 首页">
-        <span class="brand-mark"><PixelIcon name="bowl" :size="30" /></span>
+      <RouterLink to="/" class="brand" aria-label="方寸街区 首页">
+        <span class="brand-mark"><PixelIcon name="shop" :size="30" /></span>
         <span class="brand-text">
-          <strong>方寸食光</strong>
-          <small class="pixel">FOOD&amp;TABLE</small>
+          <strong>方寸街区</strong>
+          <small class="pixel">FANGCUN</small>
         </span>
       </RouterLink>
 

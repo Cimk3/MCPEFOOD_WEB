@@ -6,19 +6,19 @@ const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'home',
     component: () => import('@/views/HomeView.vue'),
-    meta: { title: '方寸食光 · Food & Table' },
+    meta: { title: '方寸街区 · Fangcun District' },
   },
   {
     path: '/download',
     name: 'download',
     component: () => import('@/views/DownloadView.vue'),
-    meta: { title: '下载 · 方寸食光' },
+    meta: { title: '下载 · 方寸街区' },
   },
   {
     path: '/docs',
     name: 'docs',
     component: () => import('@/views/DocsView.vue'),
-    meta: { title: '新手指南 · 方寸食光' },
+    meta: { title: '新手指南 · 方寸街区' },
   },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
@@ -35,7 +35,7 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
-  document.title = (to.meta.title as string) || '方寸食光 · Food & Table'
+  document.title = (to.meta.title as string) || '方寸街区 · Fangcun District'
 })
 
 export default router

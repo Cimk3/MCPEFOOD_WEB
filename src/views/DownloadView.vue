@@ -11,10 +11,10 @@ const winCmd = `certutil -hashfile ${primary.name} SHA256`
 const unixCmd = `shasum -a 256 ${primary.name}`
 
 const releaseNotes = [
-  'ICU 病床变窄为 1×2 格，旁边终于能摆设备了',
-  '空手点床头或床尾，就能把整张床收回',
-  '监护仪、注射泵、ECMO、呼吸机等外观重做',
-  '新增 22 件医院摆件，一条命令就能领齐',
+  '1.0.1：重做 ASML 光刻机，四款开盖笔记本改 90° 连续屏，修好吹风机朝向与冷柜背面',
+  '1.0.0：正式更名「方寸街区」，新增酒店、书店、便利店与街道共 19 件新品',
+  '台灯常亮发光，冷柜与保温柜带透明展示，放不上去时会直接提示原因',
+  '0.9.5–0.9.9 全部收录：健身房、电影院、音乐工作室、核磁共振、Linux 电脑、社区邮局',
 ]
 </script>
 
@@ -22,12 +22,13 @@ const releaseNotes = [
   <PageHero
     eyebrow="下载"
     title="下载"
-    highlight="方寸食光"
+    highlight="方寸街区"
     lead="完全免费。不知道该下哪个？直接点下面的绿色大按钮就对了。"
   >
     <template #meta>
       <span class="chip chip-green"><span class="dot"></span>最新版 v{{ SITE.version }}</span>
       <span class="chip">{{ SITE.releaseDate }} 发布</span>
+      <span class="chip">原「{{ SITE.formerName }}」</span>
       <span class="chip">适用于 {{ SITE.target }}</span>
     </template>
   </PageHero>
@@ -38,10 +39,10 @@ const releaseNotes = [
       <div class="dl-card reveal">
         <div class="dl-main">
           <div class="dl-head">
-            <span class="slot dl-slot"><PixelIcon name="grass" :size="44" /></span>
+            <span class="slot dl-slot"><PixelIcon name="shop" :size="44" /></span>
             <div>
               <span class="dl-kicker">推荐 · 一键安装包</span>
-              <h2>方寸食光 <span class="pixel">v{{ SITE.version }}</span></h2>
+              <h2>方寸街区 <span class="pixel">v{{ SITE.version }}</span></h2>
             </div>
           </div>
 
@@ -63,7 +64,7 @@ const releaseNotes = [
 
         <aside class="dl-notes">
           <div class="dl-notes-head">
-            <b>这个版本更新了什么</b>
+            <b>1.0 版本亮点</b>
             <a :href="REPO_LATEST" target="_blank" rel="noopener noreferrer">完整说明 ↗</a>
           </div>
           <ul>
@@ -99,11 +100,11 @@ const releaseNotes = [
         </li>
       </ol>
 
-      <div class="callout reveal">
-        <span class="callout-icon"><PixelIcon name="book" :size="36" /></span>
+      <div class="callout callout-warn reveal">
+        <span class="callout-icon"><PixelIcon name="chest" :size="36" /></span>
         <div>
-          <b>装好了却找不到东西？</b>
-          <p>最常见的原因是只打开了一个包，或者同时开着旧版本。去新手指南看看排查方法。</p>
+          <b>从旧版「方寸食光」升级？</b>
+          <p>请先复制一份世界做备份，然后启用新版「方寸街区」的行为包和资源包，并把旧版「方寸食光」关掉，不要同时启用两个版本。</p>
         </div>
         <RouterLink to="/docs#faq" class="btn btn-sm">常见问题 <span class="arrow">▶</span></RouterLink>
       </div>

@@ -88,7 +88,7 @@
   color: var(--grass-d);
 }
 
-/* 截图框（项目预览图为深墨绿底，用同色框衬托） */
+/* 截图框（匹配项目预览图深板岩底色） */
 .shot {
   position: relative;
   display: block;
@@ -96,7 +96,7 @@
   padding: 0;
   border: 0;
   overflow: hidden;
-  background: #101917;
+  background: #232b34;
   box-shadow: 0 0 0 3px var(--ink);
   cursor: zoom-in;
 }
@@ -145,7 +145,22 @@
   margin-top: calc(var(--header-h) * -1);
   padding: calc(var(--header-h) + 56px) 0 104px;
   overflow: hidden;
-  background: linear-gradient(180deg, #d6ecf5 0%, #e7f1ef 38%, rgba(246, 241, 230, 0) 100%);
+  background:
+    radial-gradient(900px 420px at 80% 18%, rgba(239, 169, 58, 0.14), transparent 70%),
+    linear-gradient(180deg, #cde7f5 0%, #e4f0ee 40%, rgba(245, 240, 228, 0) 100%);
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-former {
+  background: #fbefe8;
+  border-color: #e9c2b2;
+  color: var(--brick-d);
 }
 
 .hero-sky {
@@ -251,6 +266,43 @@
   padding: 0 4px;
 }
 
+.hv-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: var(--night);
+  color: #cbd2dc;
+  box-shadow:
+    0 0 0 4px var(--ink),
+    14px 14px 0 4px rgba(34, 30, 25, 0.12);
+}
+
+.hv-dots {
+  display: inline-flex;
+  gap: 7px;
+}
+
+.hv-dots i {
+  width: 9px;
+  height: 9px;
+  background: var(--brick);
+}
+
+.hv-dots i:nth-child(2) {
+  background: var(--gold);
+}
+
+.hv-dots i:nth-child(3) {
+  background: var(--grass-l);
+}
+
+.hv-coord {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: #aeb7c4;
+}
+
 .hv-screen {
   position: relative;
   display: block;
@@ -258,7 +310,7 @@
   aspect-ratio: 4 / 3;
   padding: 0;
   border: 0;
-  background: #101917;
+  background: #232b34;
   cursor: zoom-in;
   box-shadow:
     0 0 0 4px var(--ink),
@@ -293,7 +345,7 @@
 
 .hv-tip-wrap {
   position: absolute;
-  top: 28px;
+  top: 56px;
   left: -36px;
   z-index: 3;
   animation: bob 4s ease-in-out infinite;
@@ -521,9 +573,10 @@
   margin: 48px 0;
   background-color: var(--night);
   background-image:
+    radial-gradient(640px 360px at 78% 12%, rgba(239, 169, 58, 0.12), transparent 72%),
     linear-gradient(rgba(255, 255, 255, 0.025) 2px, transparent 2px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 2px, transparent 2px);
-  background-size: 48px 48px;
+  background-size: auto, 48px 48px, 48px 48px;
   color: #e6e2da;
 }
 
@@ -602,6 +655,40 @@
 .wn-list p {
   color: #b5bac4;
   font-size: 14.5px;
+}
+
+.wn-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.wn-tab {
+  padding: 7px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  background: var(--night-2);
+  color: #cfd5df;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.15s;
+}
+
+.wn-tab:hover {
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.wn-tab.active {
+  background: var(--gold);
+  border-color: #0d0f12;
+  color: #181c23;
+  box-shadow: 3px 3px 0 #0d0f12;
+  transform: translate(-1px, -1px);
 }
 
 .wn-main {
@@ -1836,7 +1923,7 @@
   }
   .hv-tip-wrap {
     left: 10px;
-    top: 10px;
+    top: 48px;
   }
   .hotbar-slot {
     width: 46px;

@@ -12,13 +12,13 @@ import GrassEdge from '@/components/GrassEdge.vue'
         <div class="footer-grid">
           <div class="footer-brand">
             <div class="brand">
-              <span class="brand-mark"><PixelIcon name="bowl" :size="30" /></span>
+              <span class="brand-mark"><PixelIcon name="shop" :size="30" /></span>
               <span class="brand-text">
-                <strong>方寸食光</strong>
-                <small class="pixel">FOOD&amp;TABLE</small>
+                <strong>方寸街区</strong>
+                <small class="pixel">FANGCUN</small>
               </span>
             </div>
-            <p>{{ SITE.tagline }}<br />Minecraft 基岩版创造模式装饰附加包，免费、开源。</p>
+            <p>{{ SITE.tagline }}<br />原「{{ SITE.formerName }}」，Minecraft 基岩版创造模式装饰附加包，免费、开源。</p>
             <div class="footer-chips">
               <span class="chip"><span class="dot"></span>当前版本 v{{ SITE.version }}</span>
               <span class="chip">{{ SITE.license }} 开源</span>
@@ -51,7 +51,7 @@ import GrassEdge from '@/components/GrassEdge.vue'
         </div>
 
         <div class="footer-bottom">
-          <span>© 2026 Food &amp; Table contributors</span>
+          <span>© 2026 Fangcun District / A Bite of Time contributors</span>
           <span>非 Mojang / Microsoft 官方产品 · Minecraft 是 Mojang Synergies AB 的商标</span>
         </div>
       </div>

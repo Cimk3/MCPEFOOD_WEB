@@ -36,7 +36,7 @@ function go(id: string) {
   scrollToId(id)
 }
 
-const cmdFilters = ['全部', '常用', '场景'] as const
+const cmdFilters = ['全部', '常用', '街区', '休闲', '场景'] as const
 const cmdFilter = ref<(typeof cmdFilters)[number]>('全部')
 const filteredCommands = computed(() =>
   cmdFilter.value === '全部' ? COMMANDS : COMMANDS.filter((c) => c.group === cmdFilter.value),
@@ -66,36 +66,38 @@ const PLACEMENT = [
     title: '大件设备',
     grid: ['....', '.ii.', '.ii.', 'bbbb'],
     ok: ['ICU 病床占 1×2 格', 'CT 等大型设备占 2×3 格'],
-    note: '摆之前先把地方空出来，空间不够就放不下。',
+    note: '摆之前先把地方空出来；放不下时游戏会直接提示具体原因。',
   },
 ]
 
 const CAN = [
-  '吃掉 102 道菜（按游戏里弹出的菜单操作）',
-  '用碗、盘、杯、托盘自由组合摆盘',
-  '把衣服挂到衣架或人台上展示',
+  '吃掉 106 道菜（按游戏里弹出的菜单操作）',
+  '用碗、盘、杯、托盘自由组合摆盘，还能往西点柜、货架里摆食物',
+  '把衣服挂到衣架或人台上展示，坐上公园长椅和咖啡店卡座',
+  '点亮书店台灯和路灯，体验能打开桌面和文件的 Linux 模拟电脑',
   '空手点一下摆件，就能把它收回来',
 ]
 
 const CANNOT = [
-  '电脑、电视、广告屏真的运行或换画面',
-  '收银、扫码、交易等功能',
+  '普通电视、广告屏、收银机真的运行或换画面',
+  '收银、扫码、交易等经营系统',
   '把衣服穿到自己身上',
   '在生存模式里合成新加的摆件',
 ]
 
 const dishGroups = [
-  { label: '中餐', count: 42, pct: 100 },
-  { label: '西餐', count: 23, pct: 55 },
-  { label: '日料', count: 13, pct: 31 },
-  { label: '甜品', count: 13, pct: 31 },
-  { label: '饮品', count: 11, pct: 26 },
+  { label: '中餐', count: 46, pct: 100 },
+  { label: '西餐', count: 23, pct: 50 },
+  { label: '日料', count: 13, pct: 28 },
+  { label: '甜品', count: 13, pct: 28 },
+  { label: '饮品', count: 11, pct: 24 },
 ]
 
 const sceneGroups = [
-  '医院', '电子设备', '实验室', '教室', '办事大厅', '电力设备', '新闻演播',
-  '军警', '服装店', '车站', '家居装饰', '家电', '办公文具', '银行',
-  'AI 工作设备', '餐厅服务', '广告画', '电子广告屏',
+  '便利店', '酒店', '书店', '街道小件', '社区邮局', '咖啡店', '公园',
+  '健身房', '电影院', '音乐工作室', '医院', '实验室', '警察局', '金融',
+  '电子设备', '教室', '办事大厅', '电力设备', '新闻演播', '军警',
+  '服装店', '车站', '家居装饰', '家电', '办公文具', '餐厅服务', '广告画', '电子广告屏',
 ]
 </script>
 
@@ -186,8 +188,8 @@ const sceneGroups = [
             <h3>用命令一次领一整套</h3>
             <p>在聊天栏输入命令，一下子领到一整个分类的物品，比如：</p>
             <div class="cmd-line light">
-              <code>{{ CMD_PREFIX }}tasting_all_chinese</code>
-              <CopyButton :text="`${CMD_PREFIX}tasting_all_chinese`" toast="命令已复制" />
+              <code>{{ CMD_PREFIX }}district_store</code>
+              <CopyButton :text="`${CMD_PREFIX}district_store`" toast="命令已复制" />
             </div>
             <p class="way-note">更多命令见下方“命令速查”。</p>
           </div>
@@ -207,7 +209,7 @@ const sceneGroups = [
           <span class="db-no pixel">3</span>
           <div>
             <h2>怎么摆放</h2>
-            <p>东西放不上去？多半是位置不对。看看下面的示意图（侧面视角）。</p>
+            <p>东西放不上去？1.0 起游戏会直接提示原因。下面是最常见的四种摆放示意图（侧面视角）。</p>
           </div>
         </div>
         <div class="place-grid">
@@ -244,7 +246,7 @@ const sceneGroups = [
           <span class="db-no pixel">4</span>
           <div>
             <h2>能做什么，不能做什么</h2>
-            <p>这是一个装饰包，大部分东西是“摆着好看”的。</p>
+            <p>这是一个装饰包，大部分东西是“摆着好看”的，少数支持互动。</p>
           </div>
         </div>
         <div class="two-col">
@@ -262,7 +264,7 @@ const sceneGroups = [
           </div>
         </div>
         <p class="doc-note">
-          衣架小贴士：单杆衣架能挂 2 件，双层衣架 4 件，人台 1 件。
+          小贴士：单杆衣架挂 2 件、双层衣架 4 件、人台 1 件；公园长椅 3 座、咖啡店卡座 4 座；西点柜和物品柜各 6 槽。
         </p>
       </section>
 
@@ -305,12 +307,12 @@ const sceneGroups = [
           <span class="db-no pixel">6</span>
           <div>
             <h2>都有些什么</h2>
-            <p>一共 393 件物品，下面是大致分类。</p>
+            <p>一共 487 件物品，下面是大致分类。</p>
           </div>
         </div>
         <div class="catalog-box card">
           <div class="cb-head">
-            <b>102 道能吃的菜</b>
+            <b>106 道能吃的菜</b>
             <span>按菜系分</span>
           </div>
           <div class="dish-bars">

@@ -7,13 +7,13 @@ import PixelIcon from '@/components/PixelIcon.vue'
 
 /* ---------- 首屏快捷栏：像游戏里一样切换物品 ---------- */
 const HOTBAR = [
-  { icon: 'bowl', name: '全部菜品', sub: '102 道，都能吃', file: 'menu.png' },
-  { icon: 'cake', name: '甜品', sub: '13 道甜点', file: 'category_dessert.png' },
-  { icon: 'cup', name: '碗盘餐具', sub: '15 种，随意混搭', file: 'tableware.png' },
-  { icon: 'house', name: '居家装饰', sub: '让房间有生活感', file: 'home_decor.png' },
-  { icon: 'screen', name: '电子设备', sub: '41 款，纯装饰', file: 'electronics.png' },
-  { icon: 'medkit', name: '医院设备', sub: '0.8.6 新内容', file: 'patch_086_medical_front.png' },
-  { icon: 'frame', name: '美食海报', sub: '挂满一整面墙', file: 'poster_wall.png' },
+  { icon: 'shop', name: '便利店（1.0 新）', sub: '货架、冷柜、关东煮、包子蒸柜', file: 'patch_100_district_store.png' },
+  { icon: 'bowl', name: '全部菜品', sub: '106 道，都能吃', file: 'menu.png' },
+  { icon: 'post', name: '社区邮局', sub: '柜台、邮筒、包裹自提柜', file: 'patch_099_post_fixtures.png' },
+  { icon: 'gym', name: '健身房', sub: '跑步机、深蹲架、哑铃、沙袋', file: 'patch_095_gym.png' },
+  { icon: 'screen', name: '核磁与 Linux 电脑', sub: '电脑可交互打开桌面', file: 'patch_097_devices.png' },
+  { icon: 'lamp', name: '书店与台灯', sub: '书架、杂志架、会发光的台灯', file: 'patch_100_district_books.png' },
+  { icon: 'frame', name: '美食海报墙', sub: '挂满一整面墙', file: 'poster_wall.png' },
 ]
 
 const slot = ref(0)
@@ -29,7 +29,7 @@ function startAuto() {
   window.clearInterval(timer)
   timer = window.setInterval(() => {
     if (!paused.value) select(slot.value + 1)
-  }, 3200)
+  }, 3400)
 }
 
 function onKey(e: KeyboardEvent) {
@@ -59,6 +59,24 @@ function openHero() {
   )
 }
 
+/* ---------- 1.0 新街区切换预览 ---------- */
+const DISTRICT_SPOTLIGHT = [
+  { key: 'store', label: '便利店', file: 'patch_100_district_store.png', cap: '便利店 8 件套 · 货架、冷柜、关东煮、包子蒸柜' },
+  { key: 'hotel', label: '酒店', file: 'patch_100_district_hotel.png', cap: '酒店与家电 · 行李车、清洁车、吹风机、电磁炉' },
+  { key: 'books', label: '书店', file: 'patch_100_district_books.png', cap: '书店与台灯 · 书架、陈列台、杂志架、常亮台灯' },
+  { key: 'street', label: '街道', file: 'patch_100_district_street.png', cap: '街区小件 · 外卖袋、雨伞架、四分类垃圾桶' },
+]
+const spotlightKey = ref(DISTRICT_SPOTLIGHT[0].key)
+const spotlight = computed(() => DISTRICT_SPOTLIGHT.find((d) => d.key === spotlightKey.value) ?? DISTRICT_SPOTLIGHT[0])
+
+function openSpotlight() {
+  const idx = DISTRICT_SPOTLIGHT.findIndex((d) => d.key === spotlightKey.value)
+  openLightbox(
+    DISTRICT_SPOTLIGHT.map((d) => ({ file: d.file, label: d.label, en: d.cap })),
+    idx < 0 ? 0 : idx,
+  )
+}
+
 /* ---------- 图鉴 ---------- */
 const activeGroup = ref(GALLERY[0].key)
 const group = computed(() => GALLERY.find((g) => g.key === activeGroup.value) ?? GALLERY[0])
@@ -67,11 +85,11 @@ function openAt(index: number) {
   openLightbox(group.value.images, index)
 }
 
-const NEW_IN_086 = [
-  { t: '病床变窄了', d: 'ICU 病床现在只占 1×2 格，两边终于能放下监护仪等设备。' },
-  { t: '收床更方便', d: '空着手点一下床头或床尾，整张床就会一起收回。' },
-  { t: '设备重新做了一遍', d: '监护仪、注射泵、ECMO、呼吸机等外观更精致，背面细节也补齐了。' },
-  { t: '一条命令全部领走', d: '22 件医院摆件正式加入，输入下面的命令一次领齐。' },
+const NEW_IN_101 = [
+  { t: '正式更名「方寸街区」', d: '内容从餐桌扩展到整条街，1.0.0 带来酒店、书店、便利店和街区共 19 件新品。' },
+  { t: '摆件更有细节、更亮堂', d: '书店台灯和公园路灯都会常亮发光；冷柜和保温柜自带透明玻璃展示效果。' },
+  { t: '放不上去会直接告诉你原因', d: '缺少支撑、头顶空间不够、前面被挡住或区块未加载，都会给出明确提示。' },
+  { t: '1.0.1 细节精修', d: '重做 ASML 光刻机外观，四款开盖笔记本改 90° 连续屏，补齐吹风机朝向与冷柜背面细节。' },
 ]
 </script>
 
@@ -92,11 +110,15 @@ const NEW_IN_086 = [
 
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="chip chip-green hero-chip">
-          <span class="dot"></span> Minecraft 基岩版附加包 · v{{ SITE.version }} 已发布
-        </span>
+        <div class="hero-badges">
+          <span class="chip chip-green hero-chip">
+            <span class="dot"></span> v{{ SITE.version }} 正式版已发布
+          </span>
+          <span class="chip hero-former">原「{{ SITE.formerName }}」升级更名</span>
+        </div>
+
         <h1 class="hero-title">
-          方寸<span class="hero-title-accent">食光</span>
+          方寸<span class="hero-title-accent">街区</span>
         </h1>
         <p class="hero-tagline">{{ SITE.tagline }}</p>
         <p class="hero-desc">{{ SITE.description }}</p>
@@ -111,11 +133,15 @@ const NEW_IN_086 = [
         <ul class="hero-facts">
           <li><span class="tick">✓</span>Windows / 安卓都能用</li>
           <li><span class="tick">✓</span>不用开实验性玩法</li>
-          <li><span class="tick">✓</span>完全免费、开源</li>
+          <li><span class="tick">✓</span>老存档无缝升级</li>
         </ul>
       </div>
 
       <div class="hero-visual" @mouseenter="paused = true" @mouseleave="paused = false">
+        <div class="hv-bar" aria-hidden="true">
+          <span class="hv-dots"><i></i><i></i><i></i></span>
+          <span class="pixel hv-coord">FANGCUN · v{{ SITE.version }}</span>
+        </div>
         <button class="hv-screen" type="button" aria-label="放大查看当前预览图" @click="openHero">
           <Transition name="swap" mode="out-in">
             <img :key="current.file" :src="preview(current.file)" :alt="current.name" />
@@ -128,7 +154,7 @@ const NEW_IN_086 = [
             <div :key="current.name" class="mc-tip hv-tip">
               <b>{{ current.name }}</b>
               <small>{{ current.sub }}</small>
-              <i>方寸食光</i>
+              <i>方寸街区</i>
             </div>
           </Transition>
         </div>
@@ -175,9 +201,9 @@ const NEW_IN_086 = [
       <div class="section-head reveal">
         <div>
           <div class="eyebrow has-num"><span class="px-num">01</span>它能做什么</div>
-          <h2 class="section-title">装上它，你的世界会<span class="mark">更有烟火气</span></h2>
+          <h2 class="section-title">装上它，空房子立刻<span class="mark">有人住过</span></h2>
           <p class="section-sub">
-            不改变原版玩法，只是让你在创造模式里，多了几百件好看又有生活感的东西可以摆。
+            不改动原版玩法，只是让你在创造模式里，多了近 500 件好看又有生活感的菜品与街区摆件。
           </p>
         </div>
       </div>
@@ -199,7 +225,7 @@ const NEW_IN_086 = [
         <div>
           <div class="eyebrow has-num"><span class="px-num">02</span>物品图鉴</div>
           <h2 class="section-title">先看看都长什么样</h2>
-          <p class="section-sub">点任意一张图可以放大。这些是作者生成的预览图，游戏里的实际效果会受光线和画质影响。</p>
+          <p class="section-sub">点任意一张图可以放大。这些是作者生成的三视图预览，游戏里的实际效果会受光线和画质影响。</p>
         </div>
       </div>
 
@@ -238,17 +264,19 @@ const NEW_IN_086 = [
     </div>
   </section>
 
-  <!-- ============ 本次更新 ============ -->
+  <!-- ============ 1.0 街区更新 ============ -->
   <section class="section night-section" id="whats-new">
     <div class="container">
       <div class="whats-new">
         <div class="wn-copy reveal">
-          <div class="eyebrow has-num"><span class="px-num">NEW</span>v{{ SITE.version }} 更新了什么</div>
-          <h2 class="section-title">医院场景，<br />重新打磨了一遍</h2>
-          <p class="section-sub">这次更新主要照顾想搭医院的玩家：病床更好摆，设备更好看。</p>
+          <div class="eyebrow has-num"><span class="px-num">1.0</span>v{{ SITE.version }} 更新了什么</div>
+          <h2 class="section-title">从一桌菜，<br />长成一整条街</h2>
+          <p class="section-sub">
+            1.0 正式版把「方寸食光」升级为「方寸街区」，补上了街边最常见的小店和路边设施，并在 1.0.1 精修了一批重点模型。
+          </p>
 
           <ul class="wn-list">
-            <li v-for="(n, i) in NEW_IN_086" :key="n.t">
+            <li v-for="(n, i) in NEW_IN_101" :key="n.t">
               <span class="wn-no pixel">{{ i + 1 }}</span>
               <div>
                 <b>{{ n.t }}</b>
@@ -263,49 +291,45 @@ const NEW_IN_086 = [
           </div>
 
           <div class="btn-row">
-            <RouterLink to="/download" class="btn btn-primary">下载新版本 <span class="arrow">▶</span></RouterLink>
+            <RouterLink to="/download" class="btn btn-primary">下载 v{{ SITE.version }} <span class="arrow">▶</span></RouterLink>
             <a :href="REPO_LATEST" target="_blank" rel="noopener noreferrer" class="btn btn-dark">完整更新说明 ↗</a>
           </div>
         </div>
 
         <div class="wn-visual reveal">
-          <button
-            class="shot wn-main"
-            type="button"
-            @click="
-              openLightbox(
-                [
-                  { file: 'patch_086_medical_front.png', label: '医院设备 · 正面', en: '' },
-                  { file: 'patch_086_medical_rear.png', label: '医院设备 · 背面', en: '' },
-                ],
-                0,
-              )
-            "
-          >
-            <img :src="preview('patch_086_medical_front.png')" alt="0.8.6 医院设备正面预览" loading="lazy" />
-            <span class="mc-tip shot-tip"><b>医院设备 · 正面</b><small>点击放大</small></span>
+          <div class="wn-tabs" role="tablist" aria-label="1.0 新街区预览">
+            <button
+              v-for="d in DISTRICT_SPOTLIGHT"
+              :key="d.key"
+              class="wn-tab"
+              :class="{ active: spotlightKey === d.key }"
+              type="button"
+              role="tab"
+              :aria-selected="spotlightKey === d.key"
+              @click="spotlightKey = d.key"
+            >
+              {{ d.label }}
+            </button>
+          </div>
+          <button class="shot wn-main" type="button" @click="openSpotlight">
+            <Transition name="swap" mode="out-in">
+              <img :key="spotlight.file" :src="preview(spotlight.file)" :alt="spotlight.label" loading="lazy" />
+            </Transition>
+            <span class="mc-tip shot-tip"><b>{{ spotlight.label }}</b><small>{{ spotlight.cap }}</small></span>
           </button>
           <div class="wn-side">
             <button
               class="shot"
               type="button"
-              @click="
-                openLightbox(
-                  [
-                    { file: 'patch_086_medical_front.png', label: '医院设备 · 正面', en: '' },
-                    { file: 'patch_086_medical_rear.png', label: '医院设备 · 背面', en: '' },
-                  ],
-                  1,
-                )
-              "
+              @click="openLightbox([{ file: 'patch_099_post_countertop.png', label: '社区邮局 · 柜台与纸箱', en: '0.9.9 社区邮局' }], 0)"
             >
-              <img :src="preview('patch_086_medical_rear.png')" alt="0.8.6 医院设备背面预览" loading="lazy" />
-              <span class="mc-tip shot-tip"><b>背面也有细节</b></span>
+              <img :src="preview('patch_099_post_countertop.png')" alt="社区邮局预览" loading="lazy" />
+              <span class="mc-tip shot-tip"><b>社区邮局</b><small>点击放大</small></span>
             </button>
             <div class="wn-badge">
-              <span class="pixel">+22</span>
-              <b>件医院摆件</b>
-              <small>CT、B 超、ICU 病床、ECMO、呼吸机…</small>
+              <span class="pixel">+19</span>
+              <b>件 1.0 街区新品</b>
+              <small>便利店 · 酒店 · 书店 · 街道小件 · 10 件旧模型精修</small>
             </div>
           </div>
         </div>
@@ -321,7 +345,7 @@ const NEW_IN_086 = [
           <div class="eyebrow has-num"><span class="px-num">03</span>怎么开始</div>
           <h2 class="section-title">三步装好，马上开摆</h2>
         </div>
-        <RouterLink to="/docs" class="btn btn-sm">看详细图文指南 <span class="arrow">▶</span></RouterLink>
+        <RouterLink to="/docs" class="btn btn-sm">看详细新手指南 <span class="arrow">▶</span></RouterLink>
       </div>
 
       <ol class="how-steps">
@@ -341,7 +365,7 @@ const NEW_IN_086 = [
           <span class="slot"><PixelIcon name="grass" :size="34" /></span>
           <span class="how-no pixel">3</span>
           <b>在世界里启用</b>
-          <p>编辑世界，把“方寸食光”的两个包都打开，进创造模式就能找到。</p>
+          <p>编辑世界，把“方寸街区”的两个包都打开，进创造模式就能找到。</p>
         </li>
       </ol>
     </div>
@@ -351,10 +375,10 @@ const NEW_IN_086 = [
   <section class="cta-section">
     <div class="container">
       <div class="cta-card reveal">
-        <div class="cta-icon"><PixelIcon name="cake" :size="72" /></div>
+        <div class="cta-icon"><PixelIcon name="shop" :size="72" /></div>
         <div class="cta-copy">
-          <h2>今天，给你的世界加一桌菜。</h2>
-          <p>免费下载 · 约 35 MB · 适用于 {{ SITE.targetFull }}</p>
+          <h2>今天，把你的方块街区开起来。</h2>
+          <p>免费下载 · 约 36 MB · 适用于 {{ SITE.targetFull }}</p>
         </div>
         <div class="btn-row">
           <RouterLink to="/download" class="btn btn-primary btn-lg">免费下载 <span class="arrow">▶</span></RouterLink>

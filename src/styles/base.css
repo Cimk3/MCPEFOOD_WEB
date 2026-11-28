@@ -6,31 +6,33 @@
 :root {
   color-scheme: light;
 
-  /* 纸面 —— 温暖的米白，像橡木木板被阳光晒过 */
-  --paper: #f6f1e6;
-  --paper-2: #eee6d5;
-  --card: #fffcf6;
-  --ink: #221e19;
-  --ink-2: #4a433a;
-  --muted: #857b6c;
-  --line: #e5dbc8;
-  --line-2: #d4c6ac;
+  /* 纸面 —— 晴日建筑草图纸色 */
+  --paper: #f5f0e4;
+  --paper-2: #ebe3d1;
+  --card: #fffdf8;
+  --ink: #201c18;
+  --ink-2: #4b443b;
+  --muted: #82786a;
+  --line: #e2d7c3;
+  --line-2: #cfc1a6;
 
-  /* Minecraft 色板 */
-  --grass: #5c9e3e;
-  --grass-d: #437a2b;
-  --grass-l: #86c45a;
+  /* Minecraft 街区色板：草地绿 × 陶砖红 × 街灯琥珀 */
+  --grass: #4f9a3d;
+  --grass-d: #366f28;
+  --grass-l: #83cb5a;
+  --brick: #d4623f;
+  --brick-d: #a34326;
   --dirt: #7a5233;
-  --dirt-d: #3b2b1f;
-  --gold: #f0b43c;
+  --dirt-d: #35261b;
+  --gold: #efa93a;
   --red: #d4483e;
-  --sky: #cfe8f3;
-  --diamond: #4fc3c8;
+  --sky: #cce7f3;
+  --diamond: #49bfc6;
 
-  /* 深板岩 —— 用于深色区块 */
-  --night: #1d2026;
-  --night-2: #272b33;
-  --night-3: #323743;
+  /* 深板岩夜色 —— 傍晚街灯下的深色区块 */
+  --night: #181c23;
+  --night-2: #222832;
+  --night-3: #2d3542;
   --night-line: rgba(255, 255, 255, 0.08);
 
   /* 物品栏 GUI（暖灰版） */
