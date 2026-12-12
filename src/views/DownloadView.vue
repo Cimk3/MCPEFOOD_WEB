@@ -11,10 +11,10 @@ const winCmd = `certutil -hashfile ${primary.name} SHA256`
 const unixCmd = `shasum -a 256 ${primary.name}`
 
 const releaseNotes = [
-  '1.0.1：重做 ASML 光刻机，四款开盖笔记本改 90° 连续屏，修好吹风机朝向与冷柜背面',
-  '1.0.0：正式更名「方寸街区」，新增酒店、书店、便利店与街道共 19 件新品',
-  '台灯常亮发光，冷柜与保温柜带透明展示，放不上去时会直接提示原因',
-  '0.9.5–0.9.9 全部收录：健身房、电影院、音乐工作室、核磁共振、Linux 电脑、社区邮局',
+  '超市 8 件：普通/零食货架、冷藏/冷冻柜、果蔬柜、自助收银机、电子秤、购物车',
+  '教育 4 件 & 民航机场 3 件：多媒体讲台、智能/普通黑板、图书馆终端、航班屏、自助值机、行李车',
+  '中餐蒸笼（饺子/小笼包）与电气设备（空调外机、公共信息屏），输入 /function mcpe_food/tasting_120 一次领齐',
+  '同步收录 1.1.1 消防救援、洗衣店、维修店 23 件与公交站台设施，六种台柜支持继续摆放桌面物件',
 ]
 </script>
 
@@ -64,7 +64,7 @@ const releaseNotes = [
 
         <aside class="dl-notes">
           <div class="dl-notes-head">
-            <b>1.0 版本亮点</b>
+            <b>1.2.0 版本亮点</b>
             <a :href="REPO_LATEST" target="_blank" rel="noopener noreferrer">完整说明 ↗</a>
           </div>
           <ul>

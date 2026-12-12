@@ -85,11 +85,11 @@ function openAt(index: number) {
   openLightbox(group.value.images, index)
 }
 
-const NEW_IN_101 = [
-  { t: '正式更名「方寸街区」', d: '内容从餐桌扩展到整条街，1.0.0 带来酒店、书店、便利店和街区共 19 件新品。' },
-  { t: '摆件更有细节、更亮堂', d: '书店台灯和公园路灯都会常亮发光；冷柜和保温柜自带透明玻璃展示效果。' },
-  { t: '放不上去会直接告诉你原因', d: '缺少支撑、头顶空间不够、前面被挡住或区块未加载，都会给出明确提示。' },
-  { t: '1.0.1 细节精修', d: '重做 ASML 光刻机外观，四款开盖笔记本改 90° 连续屏，补齐吹风机朝向与冷柜背面细节。' },
+const NEW_IN_120 = [
+  { t: '超市 8 件套上线', d: '货架、零食架、冷藏/冷冻柜、果蔬柜、自助收银、电子秤和购物车，轻松搭出完整大超市。' },
+  { t: '学校教室 & 民航机场', d: '多媒体讲台、智能电子黑板、普通黑板、图书馆自助终端，还有航班动态屏、自助值机和行李推车。' },
+  { t: '中餐蒸笼 & 街区电气', d: '新增饺子、小笼包展示蒸笼，以及空调外机和集广告、导览、出口指引于一体的公共信息屏。' },
+  { t: '消防、洗衣、维修与公交站全收录', d: '同步包含 1.1.1 的消防救援、洗衣店、维修店 23 件与公交候车亭，六种台柜台面可直接摆小物件。' },
 ]
 </script>
 
@@ -203,7 +203,7 @@ const NEW_IN_101 = [
           <div class="eyebrow has-num"><span class="px-num">01</span>它能做什么</div>
           <h2 class="section-title">装上它，空房子立刻<span class="mark">有人住过</span></h2>
           <p class="section-sub">
-            不改动原版玩法，只是让你在创造模式里，多了近 500 件好看又有生活感的菜品与街区摆件。
+            不改动原版玩法，只是让你在创造模式里，多了 533 件好看又有生活感的菜品与街区摆件。
           </p>
         </div>
       </div>
@@ -264,19 +264,19 @@ const NEW_IN_101 = [
     </div>
   </section>
 
-  <!-- ============ 1.0 街区更新 ============ -->
+  <!-- ============ 1.2 街区更新 ============ -->
   <section class="section night-section" id="whats-new">
     <div class="container">
       <div class="whats-new">
         <div class="wn-copy reveal">
-          <div class="eyebrow has-num"><span class="px-num">1.0</span>v{{ SITE.version }} 更新了什么</div>
-          <h2 class="section-title">从一桌菜，<br />长成一整条街</h2>
+          <div class="eyebrow has-num"><span class="px-num">1.2</span>v{{ SITE.version }} 更新了什么</div>
+          <h2 class="section-title">超市、学校、机场，<br />整片街区更热闹了</h2>
           <p class="section-sub">
-            1.0 正式版把「方寸食光」升级为「方寸街区」，补上了街边最常见的小店和路边设施，并在 1.0.1 精修了一批重点模型。
+            1.2.0 一口气新增超市、教育、民航机场、蒸笼和电气共 19 件新品，还完整收录了消防站、洗衣店、维修店和公交站台。
           </p>
 
           <ul class="wn-list">
-            <li v-for="(n, i) in NEW_IN_101" :key="n.t">
+            <li v-for="(n, i) in NEW_IN_120" :key="n.t">
               <span class="wn-no pixel">{{ i + 1 }}</span>
               <div>
                 <b>{{ n.t }}</b>
@@ -286,8 +286,8 @@ const NEW_IN_101 = [
           </ul>
 
           <div class="cmd-line">
-            <code>{{ CMD_PREFIX }}tasting_new</code>
-            <CopyButton :text="`${CMD_PREFIX}tasting_new`" toast="命令已复制，去游戏聊天栏粘贴吧" />
+            <code>{{ CMD_PREFIX }}tasting_120</code>
+            <CopyButton :text="`${CMD_PREFIX}tasting_120`" toast="命令已复制，去游戏聊天栏粘贴吧" />
           </div>
 
           <div class="btn-row">
@@ -297,7 +297,7 @@ const NEW_IN_101 = [
         </div>
 
         <div class="wn-visual reveal">
-          <div class="wn-tabs" role="tablist" aria-label="1.0 新街区预览">
+          <div class="wn-tabs" role="tablist" aria-label="街区场景预览">
             <button
               v-for="d in DISTRICT_SPOTLIGHT"
               :key="d.key"
@@ -321,15 +321,15 @@ const NEW_IN_101 = [
             <button
               class="shot"
               type="button"
-              @click="openLightbox([{ file: 'patch_099_post_countertop.png', label: '社区邮局 · 柜台与纸箱', en: '0.9.9 社区邮局' }], 0)"
+              @click="openLightbox([{ file: 'patch_099_post_countertop.png', label: '社区邮局 · 柜台与纸箱', en: '社区邮局' }], 0)"
             >
               <img :src="preview('patch_099_post_countertop.png')" alt="社区邮局预览" loading="lazy" />
               <span class="mc-tip shot-tip"><b>社区邮局</b><small>点击放大</small></span>
             </button>
             <div class="wn-badge">
               <span class="pixel">+19</span>
-              <b>件 1.0 街区新品</b>
-              <small>便利店 · 酒店 · 书店 · 街道小件 · 10 件旧模型精修</small>
+              <b>件 1.2.0 街区新品</b>
+              <small>超市 · 学校 · 民航机场 · 中餐蒸笼 · 空调外机与信息屏</small>
             </div>
           </div>
         </div>

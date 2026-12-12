@@ -54,7 +54,7 @@ const PLACEMENT = [
     title: '挂在墙上',
     grid: ['b..', 'bi.', 'b..'],
     ok: ['一整面完整的墙', '墙前面要空着'],
-    note: '大广告屏会以你点的那一格为左下角，往右上方展开，所以墙要够大。',
+    note: '大广告屏从左下角往右上方展开；1.2.0 的黑板需要连续 3 格背墙，航班屏需 2 格，空调外机需 1 格。',
   },
   {
     title: '吊在天花板',
@@ -72,7 +72,7 @@ const PLACEMENT = [
 
 const CAN = [
   '吃掉 106 道菜（按游戏里弹出的菜单操作）',
-  '用碗、盘、杯、托盘自由组合摆盘，还能往西点柜、货架里摆食物',
+  '用碗、盘、杯、托盘自由组合摆盘，还能往西点柜、货架和六种工作台柜面上摆物件',
   '把衣服挂到衣架或人台上展示，坐上公园长椅和咖啡店卡座',
   '点亮书店台灯和路灯，体验能打开桌面和文件的 Linux 模拟电脑',
   '空手点一下摆件，就能把它收回来',
@@ -80,8 +80,8 @@ const CAN = [
 
 const CANNOT = [
   '普通电视、广告屏、收银机真的运行或换画面',
-  '收银、扫码、交易等经营系统',
-  '把衣服穿到自己身上',
+  '推着购物车或机场行李车到处走，以及收银、扫码、交易等系统',
+  '把衣服穿到自己身上，或吃掉仅供展示的蒸笼/配菜',
   '在生存模式里合成新加的摆件',
 ]
 
@@ -94,10 +94,11 @@ const dishGroups = [
 ]
 
 const sceneGroups = [
+  '超市', '教育与教室', '民航与机场', '消防救援', '洗衣店', '维修店', '公交站台',
   '便利店', '酒店', '书店', '街道小件', '社区邮局', '咖啡店', '公园',
   '健身房', '电影院', '音乐工作室', '医院', '实验室', '警察局', '金融',
-  '电子设备', '教室', '办事大厅', '电力设备', '新闻演播', '军警',
-  '服装店', '车站', '家居装饰', '家电', '办公文具', '餐厅服务', '广告画', '电子广告屏',
+  '电子设备', '办事大厅', '电力设备', '新闻演播', '军警',
+  '服装店', '交通站务', '家居装饰', '家电', '办公文具', '餐厅服务', '广告画', '电子广告屏',
 ]
 </script>
 
@@ -188,8 +189,8 @@ const sceneGroups = [
             <h3>用命令一次领一整套</h3>
             <p>在聊天栏输入命令，一下子领到一整个分类的物品，比如：</p>
             <div class="cmd-line light">
-              <code>{{ CMD_PREFIX }}district_store</code>
-              <CopyButton :text="`${CMD_PREFIX}district_store`" toast="命令已复制" />
+              <code>{{ CMD_PREFIX }}tasting_120</code>
+              <CopyButton :text="`${CMD_PREFIX}tasting_120`" toast="命令已复制" />
             </div>
             <p class="way-note">更多命令见下方“命令速查”。</p>
           </div>
@@ -307,7 +308,7 @@ const sceneGroups = [
           <span class="db-no pixel">6</span>
           <div>
             <h2>都有些什么</h2>
-            <p>一共 487 件物品，下面是大致分类。</p>
+            <p>一共 533 件物品，下面是大致分类。</p>
           </div>
         </div>
         <div class="catalog-box card">
@@ -325,6 +326,7 @@ const sceneGroups = [
           <div class="cb-extra">
             <span><b>15</b> 种餐具</span>
             <span><b>8</b> 种展示用配菜</span>
+            <span><b>2</b> 款展示蒸笼</span>
             <span><b>2</b> 款铜锅</span>
             <span><b>3</b> 款酒瓶</span>
           </div>
@@ -392,8 +394,7 @@ const sceneGroups = [
         </details>
         <p class="doc-note">
           本项目使用 {{ SITE.license }} 协议开源，详见
-          <a :href="`${REPO}/blob/main/LICENSE`" target="_blank" rel="noopener noreferrer" class="text-link">LICENSE ↗</a>
-          。本网站为非官方的介绍页面。
+          <a :href="`${REPO}/blob/main/LICENSE`" target="_blank" rel="noopener noreferrer" class="text-link">LICENSE ↗</a>。
         </p>
       </section>
     </div>

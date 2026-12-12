@@ -1,7 +1,7 @@
 /**
  * 站点内容数据源
  * 所有版本、文件、校验值、命令与统计均来自 A-Bite-of-Time 仓库的
- * README.md / docs / build-report.json / v1.0.1 Release 页面，请勿臆造。
+ * README.md / docs / build-report.json / validation-report.json / v1.2.0 Release 页面，请勿臆造。
  * 文案面向普通玩家：先说“能做什么、怎么做”，术语尽量换成大白话。
  */
 
@@ -19,12 +19,12 @@ export const SITE = {
   repoTitle: 'A Bite of Time',
   tagline: '从一桌好菜，到一整条街。',
   description:
-    '给 Minecraft 基岩版创造模式用的装饰附加包：106 道能吃的菜，再加上餐馆、咖啡店、邮局、书店、便利店、医院、健身房、电影院等近 500 件摆件，帮你把空荡荡的建筑，变成有人生活的街区。',
-  version: '1.0.1',
-  buildId: '1.0.1-release.1',
-  releaseDate: '2026-11-28',
-  target: '基岩版 26.52',
-  targetFull: 'Minecraft 基岩版（国际版）26.52',
+    '给 Minecraft 基岩版创造模式用的装饰附加包：106 道能吃的菜，再加上超市、便利店、餐厅、邮局、医院、学校、机场、消防站、洗衣店、维修店等 530+ 件摆件，帮你把空荡荡的建筑，变成有人生活的街区。',
+  version: '1.2.0',
+  buildId: '1.2.0-release.1',
+  releaseDate: '2026-12-12',
+  target: '基岩版 26.70',
+  targetFull: 'Minecraft 基岩版（国际版）26.70',
   platforms: 'Windows · 安卓',
   license: 'MIT',
 } as const
@@ -43,8 +43,8 @@ export interface Stat {
 
 export const STATS: Stat[] = [
   { value: '106', unit: '道', label: '能吃的菜', note: '中餐、西餐、日料、甜品、饮品' },
-  { value: '487', unit: '件', label: '物品', note: '菜品、餐具、设备、摆件全都算上' },
-  { value: '30', unit: '类', label: '生活场景', note: '从街边小店到医院、健身房、电影院' },
+  { value: '533', unit: '件', label: '物品', note: '菜品、餐具、设备、摆件全都算上' },
+  { value: '35+', unit: '类', label: '生活场景', note: '超市、学校、机场、医院、消防站…' },
   { value: '0', unit: '个', label: '实验开关', note: '不用开任何实验性玩法' },
 ]
 
@@ -58,17 +58,17 @@ export const FEATURES: Feature[] = [
   {
     icon: 'bowl',
     title: '一桌好菜，真的能吃',
-    body: '106 道菜覆盖中餐、西餐、日料、甜品和饮品，配上碗、盘、杯、托盘，可以随意组合摆盘。',
+    body: '106 道菜覆盖中餐、西餐、日料、甜品和饮品，配上碗、盘、杯、托盘，还有饺子和小笼包展示蒸笼，摆盘自由组合。',
   },
   {
     icon: 'shop',
-    title: '一整条街，什么店都有',
-    body: '餐馆、咖啡店、邮局、书店、便利店、酒店、医院、健身房、电影院……近 500 件摆件，开一整条街都够用。',
+    title: '一整座城，什么店都有',
+    body: '超市、便利店、学校、机场、消防站、洗衣店、维修店、邮局、医院、健身房……533 件摆件，搭一整片街区都够用。',
   },
   {
     icon: 'screen',
     title: '大多好看，有的能玩',
-    body: '大部分电器和屏幕是固定画面的装饰；也有能打开桌面、输入命令的 Linux 模拟电脑，台灯和路灯还会真的发光。',
+    body: '大部分电器和屏幕是固定画面的装饰；也有能打开桌面和文件的 Linux 模拟电脑，台灯与路灯会常亮发光，六种工作台柜面还能接着摆物件。',
   },
   {
     icon: 'shield',
@@ -78,7 +78,7 @@ export const FEATURES: Feature[] = [
   {
     icon: 'chest',
     title: '老存档照样能用',
-    body: '从「方寸食光」升级过来，已经摆好的东西都会保留，新内容只做“加法”。保险起见，升级前先复制一份世界。',
+    body: '从旧版本或「方寸食光」升级过来，已经摆好的东西都会保留，新内容只做“加法”。保险起见，升级前先复制一份世界。',
   },
   {
     icon: 'phone',
@@ -105,7 +105,7 @@ export const GALLERY: GalleryGroup[] = [
   {
     key: 'district',
     label: '街区新店',
-    note: '1.0 新增 · 便利店 · 酒店 · 书店 · 邮局 · 街道',
+    note: '便利店 · 酒店 · 书店 · 邮局 · 街道',
     images: [
       { file: 'patch_100_district_store.png', label: '便利店', en: 'STORE', wide: true },
       { file: 'patch_100_district_hotel.png', label: '酒店与家电', en: 'HOTEL' },
@@ -193,44 +193,44 @@ export interface AssetItem {
   kind: string
 }
 
-const DL = `${REPO}/releases/download/v1.0.1`
+const DL = `${REPO}/releases/download/v1.2.0`
 
 export const ASSETS: AssetItem[] = [
   {
-    name: 'FangcunDistrict-1.0.1.mcaddon',
+    name: 'FangcunDistrict-1.2.0.mcaddon',
     label: '一键安装包',
     desc: '推荐！两个包都在里面，下载后双击就能导入游戏。',
-    size: '35.9 MB',
-    sha256: '96b988dff6c03c8b00dce5de10ef3eb278e6d2a477625a05f00724093eb38fa8',
-    url: `${DL}/FangcunDistrict-1.0.1.mcaddon`,
+    size: '36.4 MB',
+    sha256: '59fab0311eab4ac2d4a59cc35f1d220175fc29a9ad531d008f43f213fc1b70e9',
+    url: `${DL}/FangcunDistrict-1.2.0.mcaddon`,
     primary: true,
     kind: 'MCADDON',
   },
   {
-    name: 'FangcunDistrict_BP-1.0.1.mcpack',
+    name: 'FangcunDistrict_BP-1.2.0.mcpack',
     label: '行为包',
     desc: '让物品能放、能吃、能互动。单独下载时，必须和下面的资源包一起用。',
-    size: '3.11 MB',
-    sha256: 'c980a5b8533acd6c71909f9fc3510fd9ee3d0c685820d48ba0ee664df9bf2a2a',
-    url: `${DL}/FangcunDistrict_BP-1.0.1.mcpack`,
+    size: '3.31 MB',
+    sha256: 'f9a7b9d3367f90adea1bafb95c7156ddea47ce4e1625a806bc684d836b23dd8d',
+    url: `${DL}/FangcunDistrict_BP-1.2.0.mcpack`,
     kind: 'MCPACK',
   },
   {
-    name: 'FangcunDistrict_RP-1.0.1.mcpack',
+    name: 'FangcunDistrict_RP-1.2.0.mcpack',
     label: '资源包',
     desc: '负责物品“长什么样”：模型和贴图。必须和上面的行为包一起用。',
-    size: '35.3 MB',
-    sha256: '2dcc7a367dcf5d81023fd857b512aecd85b25dc442fb949ece04e04a17a533f5',
-    url: `${DL}/FangcunDistrict_RP-1.0.1.mcpack`,
+    size: '35.7 MB',
+    sha256: '36f0ced1b2f5547e584b8ee44f217123dfd9e6d083aeb852040449ca39615cce',
+    url: `${DL}/FangcunDistrict_RP-1.2.0.mcpack`,
     kind: 'MCPACK',
   },
   {
-    name: 'FangcunDistrict-source-1.0.1.zip',
+    name: 'FangcunDistrict-source-1.2.0.zip',
     label: '源代码',
     desc: '给想研究或二次创作的开发者，普通玩家不需要。',
     size: '116 MB',
-    sha256: '43334a10094407c60c592e9af89782cd748381d0061a865da61f0d5cdcd051e3',
-    url: `${DL}/FangcunDistrict-source-1.0.1.zip`,
+    sha256: '5cc04aadd7a95b9511923ad6bf3366bb6e0b312824aa2145759df354d29c327d',
+    url: `${DL}/FangcunDistrict-source-1.2.0.zip`,
     kind: 'ZIP',
   },
   {
@@ -238,7 +238,7 @@ export const ASSETS: AssetItem[] = [
     label: '校验清单',
     desc: '用来确认下载的文件没有损坏，普通玩家不需要。',
     size: '391 Bytes',
-    sha256: '5ebd4359d2d8c97923e1d9c315bce6045665aaa5b44cdb1d4332ffa174c061cf',
+    sha256: '0d9016bb9b77133f9b986c703dfccb787267d39196c2d0b47a1852bd1f58bc49',
     url: `${DL}/SHA256SUMS.txt`,
     kind: 'TXT',
   },
@@ -252,6 +252,8 @@ export interface HistoryItem {
 }
 
 export const HISTORY: HistoryItem[] = [
+  { version: '1.1.1', date: '2026-12-07', title: '新增消防救援、洗衣店、维修店与公交站，修复六件台柜外观', url: `${REPO}/releases/tag/v1.1.1` },
+  { version: '1.0.1', date: '2026-11-28', title: '重做 ASML 光刻机，精修四款笔记本、吹风机与冷柜', url: `${REPO}/releases/tag/v1.0.1` },
   { version: '1.0.0', date: '2026-11-28', title: '更名「方寸街区」，新增酒店、书店、便利店等 19 件', url: `${REPO}/releases/tag/v1.0.0` },
   { version: '0.9.9', date: '2026-11-25', title: '新增社区邮局：柜台、邮筒、自提柜', url: `${REPO}/releases/tag/v0.9.9` },
   { version: '0.9.7r1', date: '2026-11-24', title: '新增核磁共振、Linux 模拟电脑和四道中餐', url: `${REPO}/releases/tag/v0.9.7r1` },
@@ -259,8 +261,6 @@ export const HISTORY: HistoryItem[] = [
   { version: '0.8.6', date: '2026-11-06', title: 'ICU 病床变窄，医院设备重做', url: `${REPO}/releases/tag/v0.8.6` },
   { version: '0.8.2', date: '2026-11-06', title: '新增医院、警务和大酒店摆件', url: `${REPO}/releases/tag/v0.8.2` },
   { version: '0.8.1', date: '2026-10-31', title: '优化加载，减少卡顿', url: `${REPO}/releases/tag/v0.8.1` },
-  { version: '0.8.0', date: '2026-10-30', title: '新增实验室设备和吊顶屏幕', url: `${REPO}/releases/tag/v0.8.0` },
-  { version: '0.7.4', date: '2026-10-29', title: '新增电力、新闻、军警和超大广告屏', url: `${REPO}/releases/tag/v0.7.4` },
 ]
 
 export interface Cmd {
@@ -270,9 +270,15 @@ export interface Cmd {
 }
 
 export const COMMANDS: Cmd[] = [
-  { fn: 'tasting_new', desc: '领取本次更新的新物品', group: '常用' },
+  { fn: 'tasting_120', desc: '领取 1.2.0 全部 19 件新品', group: '常用' },
+  { fn: 'tasting_new', desc: '领取 1.0 街区展示物品', group: '常用' },
   { fn: 'tasting_all_chinese', desc: '领取全部中餐', group: '常用' },
   { fn: 'build_info', desc: '查看当前装的是哪个版本', group: '常用' },
+  { fn: 'supermarket', desc: '超市（货架、冷柜、收银、购物车）', group: '街区' },
+  { fn: 'fire_rescue', desc: '消防救援', group: '街区' },
+  { fn: 'laundry_shop', desc: '洗衣店', group: '街区' },
+  { fn: 'repair_shop', desc: '维修店', group: '街区' },
+  { fn: 'bus_stop', desc: '公交候车亭与单车停放', group: '街区' },
   { fn: 'district_store', desc: '便利店', group: '街区' },
   { fn: 'district_hotel', desc: '酒店与家电', group: '街区' },
   { fn: 'district_books', desc: '书店', group: '街区' },
@@ -283,6 +289,8 @@ export const COMMANDS: Cmd[] = [
   { fn: 'gym', desc: '健身房', group: '休闲' },
   { fn: 'cinema', desc: '电影院', group: '休闲' },
   { fn: 'music_studio', desc: '音乐工作室', group: '休闲' },
+  { fn: 'education', desc: '教育（黑板、讲台、图书馆终端）', group: '场景' },
+  { fn: 'civil_aviation', desc: '民航与机场（航班屏、值机、行李车）', group: '场景' },
   { fn: 'medical_equipment', desc: '医院设备', group: '场景' },
   { fn: 'laboratory_equipment', desc: '实验室设备', group: '场景' },
   { fn: 'police_station', desc: '警察局', group: '场景' },
@@ -291,7 +299,7 @@ export const COMMANDS: Cmd[] = [
   { fn: 'digital_ad_screens', desc: '电子广告屏', group: '场景' },
   { fn: 'clothing_store', desc: '服装店（衣架和衣服）', group: '场景' },
   { fn: 'government_equipment', desc: '办事大厅设备', group: '场景' },
-  { fn: 'transit_equipment', desc: '车站用品', group: '场景' },
+  { fn: 'transit_equipment', desc: '交通站务', group: '场景' },
 ]
 
 export const CMD_PREFIX = '/function mcpe_food/'
@@ -303,14 +311,15 @@ export interface DocLink {
 }
 
 export const DOC_LINKS: DocLink[] = [
+  { label: '1.2.0 新品与摆放说明', desc: '19 件新品清单与挂墙/台面摆放要求', url: `${REPO_DOCS}/RELEASE_v1.2.0.md` },
   { label: '完整物品清单', desc: '每一件物品的名字和分类', url: `${REPO_DOCS}/CATALOG.md` },
   { label: '更新日志', desc: '每个版本具体改了什么', url: `${REPO_DOCS}/CHANGELOG.md` },
-  { label: '升级检查清单', desc: '从旧版升级到 1.0 后可以检查什么', url: `${REPO_DOCS}/TRIAL_1.0.0.md` },
   { label: '已知问题', desc: '目前已经发现、还没修好的问题', url: `${REPO_DOCS}/KNOWN_ISSUES.md` },
 ]
 
 export const DEV_LINKS: DocLink[] = [
   { label: '测试记录', desc: 'VALIDATION.md', url: `${REPO_DOCS}/VALIDATION.md` },
+  { label: '1.1.0 复验说明', desc: 'TRIAL_1.1.0.md', url: `${REPO_DOCS}/TRIAL_1.1.0.md` },
   { label: '广告画说明', desc: 'ADVERTISEMENTS.md', url: `${REPO_DOCS}/ADVERTISEMENTS.md` },
   { label: '开发维护说明', desc: 'DEVELOPMENT.md', url: `${REPO_DOCS}/DEVELOPMENT.md` },
   { label: '项目背景', desc: 'PROJECT_CONTEXT.md', url: `${REPO_DOCS}/PROJECT_CONTEXT.md` },
@@ -325,11 +334,15 @@ export interface Faq {
 export const FAQ: Faq[] = [
   {
     q: '「方寸街区」和「方寸食光」是什么关系？',
-    a: '是同一个附加包。内容早就不只是吃的了，所以从 1.0.0 起改名为「方寸街区」。旧版本里的物品、存档记录都保留着，可以直接升级。',
+    a: '是同一个附加包。内容早就不只是吃的了，所以从 1.0.0 起改名为「方寸街区」。旧版本里的物品、存档记录都保留着，可以直接升级到 1.2.0。',
   },
   {
-    q: '我之前装的是「方寸食光」，怎么升级？',
-    a: '先复制一份世界做备份。然后导入新的 .mcaddon，在世界设置里启用新版的行为包和资源包，并把旧版本关掉，不要两个同时开。进游戏后输入 /function mcpe_food/build_info，显示 1.0.1-release.1 就对了。',
+    q: '我之前装的是旧版本（或「方寸食光」），怎么升级？',
+    a: '先复制一份世界做备份。然后导入新的 .mcaddon，在世界设置里启用 1.2.0 的行为包和资源包，并把旧版本关掉，不要两个同时开。进游戏后输入 /function mcpe_food/build_info，显示 1.2.0-release.1 就对了。',
+  },
+  {
+    q: '怎么快速拿到 1.2.0 的全部新品？',
+    a: '在创造模式聊天栏输入 /function mcpe_food/tasting_120，就能一次性领齐超市、教育、民航机场、蒸笼和电气设备共 19 件新品（需要先在世界设置里打开作弊）。',
   },
   {
     q: '要不要打开“实验性玩法”？',
@@ -341,11 +354,11 @@ export const FAQ: Faq[] = [
   },
   {
     q: '东西放不上去怎么办？',
-    a: '先看看屏幕上的提示：1.0 起游戏会直接告诉你是“缺少支撑”“上方空间不够”“前面被挡住”还是“区块还没加载”。一般来说，桌面类摆件要放在完整方块或台阶顶上（正着放的楼梯不行）；挂墙的需要一整面墙并且前面空着；吊顶屏幕要对着天花板点。',
+    a: '先看看屏幕上的提示：游戏会直接告诉你是“缺少支撑”“上方空间不够”“前面被挡住”还是“区块还没加载”。比如 1.2.0 的黑板需要横向连续 3 格背墙，航班屏需要 2 格背墙，空调外机需要 1 格背墙；电子秤和蒸笼可以直接摆在消防接警台、折衣台、维修工作台等六种台柜上面。',
   },
   {
-    q: '菜能吃吗？电器能用吗？',
-    a: '106 道菜都可以吃。大部分电脑、电视、广告屏、收银机只是装饰，画面是固定的；例外是 Linux 模拟电脑，可以打开桌面和文件管理器、输入简单命令。台灯和路灯会真的发光。',
+    q: '菜能吃吗？电器和购物车能用吗？',
+    a: '106 道菜都可以吃；1.2.0 新增的两款饺子/小笼包蒸笼仅供展示。购物车和机场行李车是固定摆件，不能推着走；大部分电脑、电视、广告屏、收银机也只是装饰，例外是 Linux 模拟电脑可以打开桌面和文件管理器。台灯和路灯会真的发光。',
   },
   {
     q: '衣服能穿在身上吗？',
@@ -365,7 +378,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: '手机、光影、联机都支持吗？',
-    a: '目标是 Windows 和安卓上的基岩版 26.52，光影（灵动视效）也准备了对应材质。但手机触屏、联机和性能这些还在继续实测中，遇到问题欢迎到 GitHub 反馈。',
+    a: '目标是 Windows 和安卓上的基岩版 26.70，光影（灵动视效）也准备了对应材质。但手机触屏、联机和性能这些还在继续实测中，遇到问题欢迎到 GitHub 反馈。',
   },
 ]
 
@@ -402,12 +415,12 @@ export const INSTALL_STEPS = [
     icon: 'book',
     title: '在世界里打开',
     body: '编辑世界 → 行为包 / 资源包，把“方寸街区”都启用。不用开实验性玩法。',
-    tip: '旧版「方寸食光」记得关掉',
+    tip: '旧版本记得关掉，别同时开',
   },
   {
     icon: 'shop',
     title: '开始摆！',
     body: '进入创造模式，在物品栏里就能找到所有新物品。',
-    tip: '也可以用命令一次领一整套',
+    tip: '输入 /function mcpe_food/tasting_120 领新品',
   },
 ]
